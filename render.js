@@ -15,6 +15,33 @@ window.S={
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(+b.dataset.l)});
 document.documentElement.lang=L()?'ru':'kk';
 
+
+S.kenes=()=>{
+  const K=D.kenes; if(!K) return '';
+  const b=o=>o?((L()? (o.ru||o.kk):o.kk)||''):'';
+  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rows=(K.schedule||[]).map(s=>`<tr><td>${esc(b(s.role))}</td><td>${esc(b(s.name))}</td><td>${esc(b(s.days))}</td><td>${esc(s.time)}</td><td>${esc(b(s.place))}</td></tr>`).join('');
+  const docs=(K.docs||[]).map(d=>`<li><a href="${esc(d.file)}" target="_blank" rel="noopener">📄 ${esc(b(d.name))}</a><small>PDF · ${esc(b(K.download)||'PDF')}</small></li>`).join('');
+  const advice=(K.advice||[]).map(a=>`<li class="kenes-card">${a.image?`<a href="${esc(a.file)}" target="_blank" rel="noopener"><img src="${esc(a.image)}" alt="${esc(b(a.name))}" loading="lazy"></a>`:''}<div><b>${esc(b(a.name))}</b><a class="xb xb2" href="${esc(a.file)}" target="_blank" rel="noopener" download>${esc(b(K.download)||'PDF')}</a></div></li>`).join('');
+  return `<h2><i style="background:#d7f3ef">💬</i><span>${esc(b(K.title))}</span></h2>
+  <p class="kenes-official">${esc(b(K.official))}</p>
+  <p class="kenes-lead">${esc(b(K.lead))}</p>
+  <div class="kenes-grid">
+    <div class="kenes-box"><h3>${esc(b(K.forWhomT))}</h3><p>${esc(b(K.forWhom))}</p></div>
+    <div class="kenes-box"><h3>${esc(b(K.howT))}</h3><p>${esc(b(K.how))}</p></div>
+  </div>
+  <h3>${esc(b(K.specT))}</h3>
+  <h4 class="kenes-sub">${esc(b(K.schedT))}</h4>
+  <div class="kenes-table-wrap"><table class="kenes-table"><thead><tr><th>${esc(b(K.colRole))}</th><th>${esc(b(K.colName))}</th><th>${esc(b(K.colDays))}</th><th>${esc(b(K.colTime))}</th><th>${esc(b(K.colPlace))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h3>${esc(b(K.docsT))}</h3>
+  <ul class="kenes-docs">${docs}</ul>
+  <p class="kenes-note">${esc(b(K.docsNote))}</p>
+  <h3>${esc(b(K.adviceT))}</h3>
+  <p>${esc(b(K.adviceIntro))}</p>
+  <ul class="kenes-advice">${advice}</ul>
+  <div class="kenes-box kenes-res"><h3>${esc(b(K.resourceT))}</h3><p>${esc(b(K.resource))}</p></div>`;
+};
+
 // CMS: data/site.json (редактируется в /admin) -> window.D + window.DX
 window.applySite=J=>{const b=o=>[o&&o.kk||'',o&&(o.ru||o.kk)||''];
  if(J.texts)for(const k in J.texts)D.t[k]=b(J.texts[k]);
@@ -39,4 +66,5 @@ window.applySite=J=>{const b=o=>[o&&o.kk||'',o&&(o.ru||o.kk)||''];
  if(J.map)Object.assign(X.map=X.map||{},J.map);
  if(J.extra_texts){X.t=X.t||{};for(const k in J.extra_texts)X.t[k]=b(J.extra_texts[k])}
  if(D.contact&&D.contact.watel)X.wa=String(D.contact.watel).replace(/\D/g,'');
+ if(J.kenes)D.kenes=J.kenes;
 };

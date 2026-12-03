@@ -399,3 +399,192 @@ collections:
         fields:
         - {name: kk, label: "🇰🇿", widget: string}
         - {name: ru, label: "🇷🇺", widget: string, required: false}
+    - name: kenes
+      label: Кеңес беру орталығы / Консультационный пункт
+      widget: object
+      collapsed: false
+      fields:
+      - name: title
+        label: Заголовок раздела
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: official
+        label: Официальное название (подзаголовок)
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: lead
+        label: Вводный текст
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: text}
+        - {name: ru, label: "🇷🇺", widget: text, required: false}
+      - name: forWhomT
+        label: Заголовок «Для кого»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: forWhom
+        label: Текст «Для кого»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: text}
+        - {name: ru, label: "🇷🇺", widget: text, required: false}
+      - name: howT
+        label: Заголовок «Как получить консультацию»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: how
+        label: Текст «Как получить консультацию»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: text}
+        - {name: ru, label: "🇷🇺", widget: text, required: false}
+      - name: schedT
+        label: Заголовок графика
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: specT
+        label: Заголовок «Специалисты»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: docsT
+        label: Заголовок «Документы»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: docsNote
+        label: Примечание к документам пункта
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: text}
+        - {name: ru, label: "🇷🇺", widget: text, required: false}
+      - name: adviceT
+        label: Заголовок «Советы родителям»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: adviceIntro
+        label: Текст к советам
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: text}
+        - {name: ru, label: "🇷🇺", widget: text, required: false}
+      - name: download
+        label: Кнопка «Скачать»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: resourceT
+        label: Заголовок «Полезный ресурс»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: resource
+        label: Текст о приложении «Беске дейін үлгер»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: text}
+        - {name: ru, label: "🇷🇺", widget: text, required: false}
+      - name: colRole
+        label: Колонка «Должность»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: colName
+        label: Колонка «ФИО»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: colDays
+        label: Колонка «Дни»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: colTime
+        label: Колонка «Часы»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: colPlace
+        label: Колонка «Кабинет»
+        widget: object
+        fields:
+        - {name: kk, label: "🇰🇿", widget: string}
+        - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: schedule
+        label: График специалистов
+        widget: list
+        required: false
+        summary: '{{fields.name.kk}}'
+        fields:
+        - name: role
+          label: Должность
+          widget: object
+          fields:
+          - {name: kk, label: "🇰🇿", widget: string}
+          - {name: ru, label: "🇷🇺", widget: string, required: false}
+        - name: name
+          label: Ф.И.О.
+          widget: object
+          fields:
+          - {name: kk, label: "🇰🇿", widget: string}
+          - {name: ru, label: "🇷🇺", widget: string, required: false}
+        - name: days
+          label: Дни
+          widget: object
+          fields:
+          - {name: kk, label: "🇰🇿", widget: string}
+          - {name: ru, label: "🇷🇺", widget: string, required: false}
+        - {name: time, label: Часы, widget: string}
+        - name: place
+          label: Кабинет
+          widget: object
+          fields:
+          - {name: kk, label: "🇰🇿", widget: string}
+          - {name: ru, label: "🇷🇺", widget: string, required: false}
+      - name: docs
+        label: Документы пункта (PDF)
+        widget: list
+        required: false
+        summary: '{{fields.name.kk}}'
+        fields:
+        - name: name
+          label: Название
+          widget: object
+          fields:
+          - {name: kk, label: "🇰🇿", widget: string}
+          - {name: ru, label: "🇷🇺", widget: string, required: false}
+        - {name: file, label: Файл PDF, widget: file}
+      - name: advice
+        label: Советы родителям (PDF)
+        widget: list
+        required: false
+        summary: '{{fields.name.kk}}'
+        fields:
+        - name: name
+          label: Название
+          widget: object
+          fields:
+          - {name: kk, label: "🇰🇿", widget: string}
+          - {name: ru, label: "🇷🇺", widget: string, required: false}
+        - {name: file, label: Файл PDF, widget: file}
+        - {name: image, label: Картинка (необязательно), widget: image, required: false}
